@@ -26,7 +26,8 @@ services:
         networks:
             - mahook
         depends_on:
-            - mahook-db
+          mahook-db:
+            condition: service_healthy
 
     mahook-db:
         build:
@@ -35,6 +36,12 @@ services:
         container_name: mahook-db
         volumes:
             - /mahook-db:/var/lib/mysql
+        healthcheck:
+          test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+          start_period: 10s
+          interval: 10s
+          timeout: 5s
+          retries: 3
         environment:
             TZ: Asia/Seoul
             MARIADB_USER: ${DB_USER}
