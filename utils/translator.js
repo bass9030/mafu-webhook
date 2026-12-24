@@ -78,8 +78,10 @@ async function translateText(text) {
 async function translateTextGemini(query) {
     const instruction = SYSTEM_INSTRUCTION.replace(
         "{{GLOSSARY}}",
-        glossary.map((item) => `${item.ja} → ${item.ko}`).join("\n"),
+        glossary.map((item) => `${item.source} → ${item.target}`).join("\n"),
     ).replace("{{TEXT}}", query);
+
+    console.log(instruction);
 
     const result = await getGenAI().models.generateContent({
         model: "gemini-3.5-flash-lite",
