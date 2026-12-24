@@ -81,19 +81,21 @@ function buildWebhookPayload(message, type, mention) {
                 embeds: [buildNoticeEmbed(message.title, message.content)],
             };
         case WEBHOOK_TYPE.TWITTER:
+            profileURL = message[0]["data"]["author"]["icon_url"];
+            break;
         case WEBHOOK_TYPE.LINE:
-            profileURL =
-                type == WEBHOOK_TYPE.LINE
-                    ? message[0].data["footer"]["icon_url"]
-                    : message[0].data["author"]["icon_url"];
-            return {
-                avatarURL: profileURL,
-                username: BOT_USERNAME,
-                content: mention,
-                embeds: message,
-            };
+            profileURL = message[0]["data"]["footer"]["icon_url"];
+            break;
+        default:
+            return null;
     }
-    return null;
+
+    return {
+        avatarURL: profileURL,
+        username: BOT_USERNAME,
+        content: mention,
+        embeds: message,
+    };
 }
 
 module.exports = {
