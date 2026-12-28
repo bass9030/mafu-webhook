@@ -36,10 +36,10 @@ test("Gemini 성공: 결과 반환, 프롬프트에 용어집과 원문 치환",
     assert.ok(!req.contents.includes("{{GLOSSARY}}"));
     assert.ok(!req.contents.includes("{{TEXT}}"));
     assert.ok(req.contents.includes("<text>\n原文です\n</text>"));
-    assert.ok(req.contents.includes(`${glossary[0].ja} → ${glossary[0].ko}`));
+    assert.ok(req.contents.includes(`${glossary[0].source} → ${glossary[0].target}`));
     assert.ok(
         req.contents.includes(
-            glossary.map((i) => `${i.ja} → ${i.ko}`).join("\n"),
+            glossary.map((i) => `${i.source} → ${i.target}`).join("\n"),
         ),
     );
     assert.deepEqual(
