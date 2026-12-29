@@ -17,7 +17,7 @@ function json2csv() {
     for (let i of glossary) {
         csv_content += Object.values(i).join(",") + "\n";
     }
-    fs.writeFile("./glossary.csv", csv_content, { encoding: "utf-8" });
+    fs.writeFileSync("./glossary.csv", csv_content, { encoding: "utf-8" });
 }
 
 (async () => {
